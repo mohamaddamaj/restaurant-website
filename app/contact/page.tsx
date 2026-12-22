@@ -55,7 +55,7 @@ export default function ContactPage() {
                 <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>✉️</div>
                 <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.5rem", marginBottom: "0.75rem" }}>Message Sent!</h2>
                 <p style={{ color: "var(--color-text-secondary)", marginBottom: "1.5rem" }}>
-                  Thank you, {form.name}. We&apos;ll respond to <strong>{form.email}</strong> within 2 hours.
+                  Thank you, {form.name}. We&apos;ll respond to <strong>{form.email}</strong> as soon as possible.
                 </p>
                 <button type="button" className="btn btn-outline-dark" onClick={() => { setSubmitted(false); setForm({ name: "", email: "", phone: "", subject: "General Inquiry", message: "" }); }}>
                   Send Another Message

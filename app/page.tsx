@@ -5,7 +5,7 @@ import { FEATURED_CATEGORIES, GALLERY_PREVIEW, HOME_STATS, REVIEWS } from "@/dat
 import { RESTAURANT } from "@/data/restaurant";
 
 export const metadata: Metadata = {
-  title: "Fine Dining Restaurant",
+  title: { absolute: `${RESTAURANT.name} — Italian-Mediterranean Fine Dining` },
   description:
     `Welcome to ${RESTAURANT.name} – an Italian-Mediterranean fine dining experience in the heart of New York. Reserve your table online today.`,
 };
@@ -282,7 +282,7 @@ function ReservationBanner() {
           </p>
           <div style={{ display:"flex", gap:"1.5rem", marginTop:"2rem", flexWrap:"wrap" }}>
             {[
-              { icon:"🕐", text:"Mon–Fri: 12 PM – 10 PM" },
+              { icon:"🕐", text:"Mon–Thu: 12 PM – 10 PM" },
               { icon:"🍷", text:"Fri–Sat: Until 11:30 PM" },
             ].map(item => (
               <div key={item.icon} style={{ display:"flex", alignItems:"center", gap:"0.5rem", color:"rgba(255,255,255,0.65)", fontSize:"0.875rem" }}>
@@ -579,14 +579,14 @@ function ContactPreview() {
               title:"Address",
               detail:RESTAURANT.address.street,
               sub:RESTAURANT.address.city,
-              action:{ label:"Get Directions", href:"https://maps.google.com" },
+              action:{ label:"Get Directions", href:RESTAURANT.directionsUrl },
             },
             {
               id:"contact-phone",
               icon:"📞",
               title:"Phone",
               detail:RESTAURANT.phone,
-              sub:"Available during hours",
+              sub:"During opening hours",
               action:{ label:"Call Now", href:`tel:${RESTAURANT.phoneRaw}` },
             },
             {
@@ -594,15 +594,15 @@ function ContactPreview() {
               icon:"✉️",
               title:"Email",
               detail:RESTAURANT.email,
-              sub:"We respond within 2 hours",
+              sub:"Questions and private events",
               action:{ label:"Send Email", href:`mailto:${RESTAURANT.email}` },
             },
             {
               id:"contact-hours",
               icon:"🕐",
               title:"Hours",
-              detail:RESTAURANT.hours[0].hours,
-              sub:RESTAURANT.hours[2].hours,
+              detail:`Mon–Thu: ${RESTAURANT.hours[0].hours}`,
+              sub:`Fri–Sat: ${RESTAURANT.hours[1].hours} · Sun: ${RESTAURANT.hours[2].hours}`,
               action:{ label:"Reserve Now", href:"/reservation" },
             },
           ].map(c => (

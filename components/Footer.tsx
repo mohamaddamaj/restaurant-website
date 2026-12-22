@@ -129,7 +129,7 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <p>© {year} {RESTAURANT.name} Restaurant. All rights reserved.</p>
+          <p>© {year} {RESTAURANT.name}. Demo website for a fictional restaurant.</p>
           <div className="footer-legal">
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/terms">Terms of Service</Link>

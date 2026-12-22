@@ -1,5 +1,9 @@
 # Bella Vista — Restaurant Website
 
+**Live demo:** https://restaurant-website-five-ivory.vercel.app
+
+> Demo project. Bella Vista is a fictional restaurant: its address, contact details, reviews and ratings are sample content.
+
 Modern restaurant website built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS 4**.
 
 ## Pages
@@ -30,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical URL for SEO (e.g. `https://yourdomain.com`) |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical URL for SEO (e.g. `https://yourdomain.com`). Defaults to the live demo URL in production |
 | `RESEND_API_KEY` | Optional | Sends reservation/contact emails via [Resend](https://resend.com) |
 | `RESTAURANT_NOTIFY_EMAIL` | Optional | Inbox for form submissions (defaults to restaurant email) |
 

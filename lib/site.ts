@@ -1,7 +1,10 @@
 import { RESTAURANT } from "@/data/restaurant";
 
+const PRODUCTION_URL = "https://restaurant-website-five-ivory.vercel.app";
+
 export function getSiteUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  return process.env.NODE_ENV === "production" ? PRODUCTION_URL : "http://localhost:3000";
 }
 
 export function getRestaurantJsonLd() {
@@ -24,8 +27,8 @@ export function getRestaurantJsonLd() {
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 40.7128,
-      longitude: -74.006,
+      latitude: 40.7195,
+      longitude: -74.0089,
     },
     openingHoursSpecification: [
       {
@@ -51,10 +54,5 @@ export function getRestaurantJsonLd() {
     priceRange: "$$",
     hasMenu: `${siteUrl}/menu`,
     acceptsReservations: true,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: String(RESTAURANT.rating.value),
-      reviewCount: String(RESTAURANT.rating.count),
-    },
   };
 }
